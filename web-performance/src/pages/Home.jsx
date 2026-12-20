@@ -70,7 +70,7 @@ export default function Home() {
           Tiga produk dengan rating tertinggi.
         </p>
 
-        <div className="mt-6 min-h-[28.5rem]">
+        <div className="mt-6 min-h-114">
           {isLoadingFavorites ? (
             <div role="status">
               <span className="sr-only">Memuat produk favorit...</span>
@@ -82,7 +82,7 @@ export default function Home() {
                 {Array.from({ length: 3 }, (_, index) => (
                   <div
                     key={index}
-                    className="min-h-[28.5rem] animate-pulse overflow-hidden rounded-2xl border border-slate-200 bg-white"
+                    className="min-h-114 animate-pulse overflow-hidden rounded-2xl border border-slate-200 bg-white"
                   >
                     <div className="h-48 bg-slate-200" />
                     <div className="space-y-3 p-4">
