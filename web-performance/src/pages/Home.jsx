@@ -70,28 +70,51 @@ export default function Home() {
           Tiga produk dengan rating tertinggi.
         </p>
 
-        {isLoadingFavorites ? (
-          <p role="status" className="py-8 text-center text-slate-600">
-            Memuat produk favorit...
-          </p>
-        ) : favoritesError ? (
-          <p
-            role="alert"
-            className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-red-700"
-          >
-            Gagal memuat produk favorit: {favoritesError}
-          </p>
-        ) : favoriteProducts.length === 0 ? (
-          <p className="mt-6 text-slate-600">
-            Belum ada produk untuk ditampilkan.
-          </p>
-        ) : (
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {favoriteProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        )}
+        <div className="mt-6 min-h-[28.5rem]">
+          {isLoadingFavorites ? (
+            <div role="status">
+              <span className="sr-only">Memuat produk favorit...</span>
+
+              <div
+                aria-hidden="true"
+                className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+              >
+                {Array.from({ length: 3 }, (_, index) => (
+                  <div
+                    key={index}
+                    className="min-h-[28.5rem] animate-pulse overflow-hidden rounded-2xl border border-slate-200 bg-white"
+                  >
+                    <div className="h-48 bg-slate-200" />
+                    <div className="space-y-3 p-4">
+                      <div className="h-5 w-24 rounded bg-slate-200" />
+                      <div className="h-5 w-16 rounded bg-slate-200" />
+                      <div className="h-6 w-3/4 rounded bg-slate-200" />
+                      <div className="h-4 w-full rounded bg-slate-200" />
+                      <div className="h-4 w-full rounded bg-slate-200" />
+                      <div className="h-4 w-2/3 rounded bg-slate-200" />
+                      <div className="h-6 w-24 rounded bg-slate-200" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : favoritesError ? (
+            <p
+              role="alert"
+              className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700"
+            >
+              Gagal memuat produk favorit: {favoritesError}
+            </p>
+          ) : favoriteProducts.length === 0 ? (
+            <p className="text-slate-600">Belum ada produk untuk ditampilkan.</p>
+          ) : (
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {favoriteProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          )}
+        </div>
       </section>
     </div>
   )

@@ -1,142 +1,133 @@
-# Laporan Web Performance - Audit Baseline
+# Laporan Web Performance - Before vs After
 
-> Audit ini merekam kondisi deployment saat ini. Tidak ada perubahan performa atau deployment versi sesudah optimasi dalam pengujian ini, jadi angka `after` dan delta belum tersedia. Jangan menyimpulkan peningkatan before/after dari hasil baseline saja.
+> Pengujian before dan after menggunakan dua deployment berbeda. Konfigurasi audit dibuat sama, tetapi hasil ini merupakan perbandingan observasional; perubahan skor tidak membuktikan bahwa kode saja yang menyebabkan seluruh selisih.
 
 ## Informasi Audit
 
 | Parameter | Keterangan |
 | :--- | :--- |
-| **Project** | Toko Silent Majority (React storefront) |
-| **Repository yang diminta** | [fianzala/assignment_day40](https://github.com/fianzala/assignment_day40) |
-| **Status repository** | Kosong saat diperiksa pada 20 Desember 2026; belum ada file atau commit pada branch default yang dapat dicocokkan dengan deployment. |
+| **Project** | Toko Silent Majority |
+| **Repository** | [fianzala/assignment_day40](https://github.com/fianzala/assignment_day40) |
+| **Commit deployment** | Belum dapat diverifikasi untuk kedua deployment. |
+| **Route** | `/` (beranda) |
+| **Deployment before** | [https://fian-dibimbing-day35.netlify.app/](https://fian-dibimbing-day35.netlify.app/) |
+| **Deployment after** | [https://assignment-day40.netlify.app/](https://assignment-day40.netlify.app/) |
 | **Stack lokal** | React 19, React Router 7, Vite 8, Tailwind CSS 4 |
-| **Route yang diaudit** | `/` (beranda) |
-| **Deployment yang diaudit** | [https://fian-dibimbing-day35.netlify.app/](https://fian-dibimbing-day35.netlify.app/) |
-| **Build** | Deployment production Netlify; hubungan deployment ini dengan repository Day 40 belum dapat diverifikasi. |
 | **Browser / Lighthouse** | Chrome 159.0.8154.59 / Lighthouse 13.9.1 |
-| **Perangkat / mode** | Preset mobile dan desktop Lighthouse, Navigation, simulated throttling |
+| **Perangkat / mode** | Preset mobile dan desktop, Navigation, simulated throttling |
 | **Kategori** | Performance, Accessibility, SEO |
-| **Tanggal dan waktu** | 20 Desember 2026, sekitar 19:06-19:24 WIB |
-| **Sesi** | Pengunjung publik, tanpa login. Produk favorit dimuat dari Fake Store API. |
+| **Waktu audit** | Before: 20 Desember 2026, 19:06-19:24 WIB. After: 20 Desember 2026, 20:43-20:44 WIB. |
+| **Sesi/data** | Pengunjung publik tanpa login; beranda menampilkan produk dari Fake Store API. |
 
-Audit dijalankan tiga kali per preset (tiga mobile dan tiga desktop) pada URL yang sama. Halaman yang diuji menampilkan hero beranda dan tiga produk favorit setelah data selesai dimuat.
+Audit dijalankan tiga kali per preset pada masing-masing deployment. Pada deployment after, `/robots.txt` mengembalikan status 200 dan `text/plain`; Lighthouse juga meluluskan pemeriksaan robots.txt dan meta description.
 
-## Reproduksi Audit Mobile
+## Reproduksi Audit
 
-Jalankan dari folder `web-performance`:
+Jalankan dari folder `web-performance`. URL berikut menjalankan ulang kondisi after; untuk mengulang before, ganti URL dengan deployment before di atas.
+
+### Mobile
 
 ```powershell
 npm exec --yes --package=lighthouse -- lighthouse `
-  https://fian-dibimbing-day35.netlify.app/ `
+  https://assignment-day40.netlify.app/ `
   --chrome-path="C:\Program Files\Google\Chrome\Application\chrome.exe" `
   --form-factor=mobile `
   --throttling-method=simulate `
   --only-categories=performance,accessibility,seo `
   --output=html `
-  --output-path=.\audit\mobile.html
+  --output-path=.\audit\mobile-after.html
 ```
 
-## Reproduksi Audit Desktop
+### Desktop
 
 Gunakan preset desktop agar screen emulation sesuai dengan form factor:
 
 ```powershell
 npm exec --yes --package=lighthouse -- lighthouse `
-  https://fian-dibimbing-day35.netlify.app/ `
+  https://assignment-day40.netlify.app/ `
   --chrome-path="C:\Program Files\Google\Chrome\Application\chrome.exe" `
   --preset=desktop `
   --throttling-method=simulate `
   --only-categories=performance,accessibility,seo `
   --output=html `
-  --output-path=.\audit\desktop.html
+  --output-path=.\audit\desktop-after.html
 ```
 
-Untuk menjalankan build lokal dari folder `web-performance`, gunakan script yang tersedia di `package.json` (tidak ada script `start`):
+## Hasil Mobile
 
-```bash
-npm ci
-npm run build
-npm run preview
-```
-
-Buka URL yang dicetak Vite Preview (umumnya `http://localhost:4173/`) dan audit route `/`.
-
-## Hasil Baseline
-
-### Mobile: skor kategori
+### Skor kategori
 
 | Run | Performance | Accessibility | SEO |
 | :--- | :---: | :---: | :---: |
-| [baseline-1](./audit/before-1.html) | 97 | 100 | 83 |
-| [baseline-2](./audit/before-2.report.html) | 100 | 100 | 83 |
-| [baseline-3](./audit/before-3.report.html) | 97 | 100 | 83 |
-| **Median** | **97** | **100** | **83** |
+| [before-1 JPG](./audit/evidence/mobile-before-1.jpg) | 97 | 100 | 83 |
+| [before-2 JPG](./audit/evidence/mobile-before-2.jpg) | 100 | 100 | 83 |
+| [before-3 JPG](./audit/evidence/mobile-before-3.jpg) | 97 | 100 | 83 |
+| **Median before** | **97** | **100** | **83** |
+| [after-1 JPG](./audit/evidence/mobile-after-1.jpg) | 99 | 100 | 100 |
+| [after-2 JPG](./audit/evidence/mobile-after-2.jpg) | 100 | 100 | 100 |
+| [after-3 JPG](./audit/evidence/mobile-after-3.jpg) | 99 | 100 | 100 |
+| **Median after** | **99** | **100** | **100** |
+| **Δ median** | **+2** | **0** | **+17** |
 
-### Mobile: metrik Web Vitals
+### Web Vitals
 
-LCP dicatat dalam detik, CLS tanpa satuan, dan TBT dalam milidetik.
+LCP dalam detik, CLS tanpa satuan, TBT dalam milidetik. Klik nilai untuk membuka bukti JPG run terkait.
 
-| Metrik | baseline-1 | baseline-2 | baseline-3 | **Median baseline** | after / delta |
-| :--- | ---: | ---: | ---: | ---: | :--- |
-| **LCP (s)** | 1.15 | 1.02 | 1.13 | **1.13** | Belum diukur |
-| **CLS** | 0.051 | 0.000 | 0.051 | **0.051** | Belum diukur |
-| **TBT (ms)** | 0 | 2 | 0 | **0** | Belum diukur |
+| Metrik | before-1 | before-2 | before-3 | **Median before** | after-1 | after-2 | after-3 | **Median after** | **Δ median** |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **LCP (s)** | [1.145](./audit/evidence/mobile-before-1.jpg) | [1.018](./audit/evidence/mobile-before-2.jpg) | [1.127](./audit/evidence/mobile-before-3.jpg) | **1.127** | [1.231](./audit/evidence/mobile-after-1.jpg) | [0.909](./audit/evidence/mobile-after-2.jpg) | [1.130](./audit/evidence/mobile-after-3.jpg) | **1.130** | **+0.003** |
+| **CLS** | [0.051](./audit/evidence/mobile-before-1.jpg) | [0.000](./audit/evidence/mobile-before-2.jpg) | [0.051](./audit/evidence/mobile-before-3.jpg) | **0.051** | [0.051](./audit/evidence/mobile-after-1.jpg) | [0.054](./audit/evidence/mobile-after-2.jpg) | [0.051](./audit/evidence/mobile-after-3.jpg) | **0.051** | **0.000** |
+| **TBT (ms)** | [0](./audit/evidence/mobile-before-1.jpg) | [2](./audit/evidence/mobile-before-2.jpg) | [0](./audit/evidence/mobile-before-3.jpg) | **0** | [0](./audit/evidence/mobile-after-1.jpg) | [0](./audit/evidence/mobile-after-2.jpg) | [0](./audit/evidence/mobile-after-3.jpg) | **0** | **0** |
 
-Bukti visual (skor kategori dan metrik): [mobile-before-1.jpg](./audit/evidence/mobile-before-1.jpg), [mobile-before-2.jpg](./audit/evidence/mobile-before-2.jpg), [mobile-before-3.jpg](./audit/evidence/mobile-before-3.jpg).
+## Hasil Desktop
 
-### Desktop: skor kategori
+### Skor kategori
 
 | Run | Performance | Accessibility | SEO |
 | :--- | :---: | :---: | :---: |
-| [desktop-1](./audit/desktop-1.report.html) | 87 | 100 | 83 |
-| [desktop-2](./audit/desktop-2.report.html) | 90 | 100 | 83 |
-| [desktop-3](./audit/desktop-3.report.html) | 93 | 100 | 83 |
-| **Median** | **90** | **100** | **83** |
+| [before-1 JPG](./audit/evidence/desktop-before-1.jpg) | 87 | 100 | 83 |
+| [before-2 JPG](./audit/evidence/desktop-before-2.jpg) | 90 | 100 | 83 |
+| [before-3 JPG](./audit/evidence/desktop-before-3.jpg) | 93 | 100 | 83 |
+| **Median before** | **90** | **100** | **83** |
+| [after-1 JPG](./audit/evidence/desktop-after-1.jpg) | 92 | 100 | 100 |
+| [after-2 JPG](./audit/evidence/desktop-after-2.jpg) | 93 | 100 | 100 |
+| [after-3 JPG](./audit/evidence/desktop-after-3.jpg) | 92 | 100 | 100 |
+| **Median after** | **92** | **100** | **100** |
+| **Δ median** | **+2** | **0** | **+17** |
 
-### Desktop: metrik Web Vitals
+### Web Vitals
 
-| Metrik | desktop-1 | desktop-2 | desktop-3 | **Median baseline** | after / delta |
-| :--- | ---: | ---: | ---: | ---: | :--- |
-| **LCP (s)** | 0.58 | 0.49 | 0.26 | **0.49** | Belum diukur |
-| **CLS** | 0.168 | 0.168 | 0.169 | **0.168** | Belum diukur |
-| **TBT (ms)** | 26 | 0 | 0 | **0** | Belum diukur |
+| Metrik | before-1 | before-2 | before-3 | **Median before** | after-1 | after-2 | after-3 | **Median after** | **Δ median** |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **LCP (s)** | [0.578](./audit/evidence/desktop-before-1.jpg) | [0.486](./audit/evidence/desktop-before-2.jpg) | [0.255](./audit/evidence/desktop-before-3.jpg) | **0.486** | [0.503](./audit/evidence/desktop-after-1.jpg) | [0.467](./audit/evidence/desktop-after-2.jpg) | [0.497](./audit/evidence/desktop-after-3.jpg) | **0.497** | **+0.011** |
+| **CLS** | [0.168](./audit/evidence/desktop-before-1.jpg) | [0.168](./audit/evidence/desktop-before-2.jpg) | [0.169](./audit/evidence/desktop-before-3.jpg) | **0.168** | [0.168](./audit/evidence/desktop-after-1.jpg) | [0.168](./audit/evidence/desktop-after-2.jpg) | [0.168](./audit/evidence/desktop-after-3.jpg) | **0.168** | **0.000** |
+| **TBT (ms)** | [26](./audit/evidence/desktop-before-1.jpg) | [0](./audit/evidence/desktop-before-2.jpg) | [0](./audit/evidence/desktop-before-3.jpg) | **0** | [0](./audit/evidence/desktop-after-1.jpg) | [0](./audit/evidence/desktop-after-2.jpg) | [0](./audit/evidence/desktop-after-3.jpg) | **0** | **0** |
 
-Bukti visual (skor kategori dan metrik): [desktop-before-1.jpg](./audit/evidence/desktop-before-1.jpg), [desktop-before-2.jpg](./audit/evidence/desktop-before-2.jpg), [desktop-before-3.jpg](./audit/evidence/desktop-before-3.jpg).
+## Analisis
 
-Enam laporan Lighthouse tersimpan di folder [`audit/`](./audit/). File JSON untuk inspeksi metrik terstruktur: [mobile-2](./audit/before-2.report.json), [mobile-3](./audit/before-3.report.json), [desktop-1](./audit/desktop-1.report.json), [desktop-2](./audit/desktop-2.report.json), dan [desktop-3](./audit/desktop-3.report.json). Gambar JPG tersimpan di [`audit/evidence/`](./audit/evidence/).
+- **SEO membaik:** median naik dari 83 ke 100 pada mobile dan desktop. Audit after meluluskan meta description dan robots.txt; endpoint robots.txt juga sudah mengembalikan teks yang valid.
+- **Performance meningkat 2 poin median** pada masing-masing preset. Speed Index median turun dari 4.3 s ke 2.3 s pada mobile dan dari 1.7 s ke 1.1 s pada desktop.
+- **LCP tidak membaik secara berarti:** median mobile berubah dari 1.127 s ke 1.130 s (+0.003 s); desktop dari 0.486 s ke 0.497 s (+0.011 s). Selisih kecil ini dapat berada dalam variasi pengukuran.
+- **TBT median tetap 0 ms** pada kedua preset.
+- **CLS desktop belum membaik:** median tetap 0.168, lebih tinggi dari ambang baik 0.1. Ketiga audit after masih menandai `body > div#root > div.flex > main.mx-auto` sebagai elemen yang bergeser. Perlu investigasi lanjutan sebelum menyatakan CLS desktop baik.
+- CLS mobile tetap 0.051. Nilai ini di bawah ambang baik 0.1.
+- Accessibility tetap 100 pada semua run; skor otomatis ini bukan pengganti pengujian keyboard/manual.
+- Karena before dan after berasal dari hostname/deployment berbeda dan commit deployment belum diverifikasi, jangan menganggap semua perbedaan sebagai dampak kode saja.
 
-## Temuan dan Tindak Lanjut
+## Bukti Audit
 
-### Performance
+Laporan HTML dan JSON lengkap untuk enam run after:
 
-- **Mobile:** median LCP **1.13 s**, CLS **0.051**, dan TBT **0 ms**. CLS berada di bawah ambang “baik” 0.1.
-- **Desktop:** median LCP **0.49 s** dan TBT **0 ms**, tetapi median CLS **0.168** melampaui ambang “baik” 0.1. Perlu investigasi layout shift di desktop sebelum menyatakan hasil CLS baik.
-- Speed Index mobile berkisar **2.9-4.3 s**; desktop berkisar **0.6-2.6 s**. Angka mobile dan desktop tidak untuk dibandingkan langsung karena preset dan kondisi emulasinya berbeda.
-- Penyebab CLS desktop belum dipastikan dari ringkasan audit; periksa trace Lighthouse sebelum mengaitkannya dengan elemen tertentu. Variasi antarrun juga dapat dipengaruhi pemuatan data/API dan kondisi pengukuran.
-- **Perbaikan yang diterapkan:** tidak ada. Ini adalah pengukuran baseline, bukan pengukuran sesudah optimasi.
+- Mobile: [after-1 HTML](./audit/mobile-after-1.report.html), [after-1 JSON](./audit/mobile-after-1.report.json); [after-2 HTML](./audit/mobile-after-2.report.html), [after-2 JSON](./audit/mobile-after-2.report.json); [after-3 HTML](./audit/mobile-after-3.report.html), [after-3 JSON](./audit/mobile-after-3.report.json).
+- Desktop: [after-1 HTML](./audit/desktop-after-1.report.html), [after-1 JSON](./audit/desktop-after-1.report.json); [after-2 HTML](./audit/desktop-after-2.report.html), [after-2 JSON](./audit/desktop-after-2.report.json); [after-3 HTML](./audit/desktop-after-3.report.html), [after-3 JSON](./audit/desktop-after-3.report.json).
 
-### Accessibility dan SEO
+Bukti JPG before/after ditautkan langsung dari tabel metrik. File laporan HTML/JSON before tidak tersedia di folder audit saat laporan ini diperbarui; hasil baseline tetap tercatat di tabel dan bukti JPG.
 
-- Accessibility mendapat skor **100** pada seluruh run mobile dan desktop. Ini hasil audit otomatis dan bukan pengganti pemeriksaan keyboard/manual.
-- SEO mendapat skor **83** pada seluruh run. Lighthouse melaporkan:
-  1. **Meta description tidak tersedia.** Tambahkan deskripsi halaman yang relevan pada metadata HTML.
-  2. **`/robots.txt` tidak valid.** Pada deployment, URL tersebut mengembalikan HTML aplikasi (SPA fallback), bukan file robots.txt; Lighthouse menemukan 14 baris yang tidak dapat dipahami. Tambahkan file robots.txt yang valid dan pastikan route itu tidak ditulis ulang menjadi `index.html`.
-- Judul dokumen yang terlihat pada deployment adalah `api-store-integration`; pertimbangkan judul yang mencerminkan nama toko.
+## Checklist
 
-### Validasi fungsional
-
-Beranda dan daftar produk tampil pada deployment, termasuk tiga kartu produk favorit. Alur interaksi lengkap, navigasi keyboard manual, dan SEO crawler di luar audit Lighthouse belum diuji. Catat pemeriksaan tersebut sebelum menyatakan semuanya lulus.
-
-## Perbandingan Sesudah Optimasi
-
-Belum ada hasil sesudah optimasi: belum ada versi optimasi yang di-deploy dan diaudit. Karena repository GitHub yang diberikan masih kosong, commit baseline/akhir dan hubungan source dengan deployment juga belum dapat diverifikasi. Setelah source diunggah dan optimasi di-deploy, jalankan tiga audit ulang untuk preset mobile dan tiga untuk desktop dengan route serta kategori yang sama; kemudian isi hasil `after` dan delta. Jangan mengganti nilai kosong dengan estimasi.
-
-## Checklist Pengumpulan
-
-- [ ] Isi repository dengan source dan pastikan commit yang digunakan dapat ditelusuri.
-- [x] Tiga laporan Lighthouse baseline mobile dan tiga desktop disimpan di `audit/`.
-- [x] Enam bukti visual metrik JPG ditautkan pada tabel baseline.
-- [ ] Deploy versi sesudah optimasi dan simpan tiga laporan `after` untuk masing-masing preset.
-- [ ] Pastikan route, perangkat, throttling, kategori, dan kondisi data sama pada seluruh audit.
-- [ ] Isi median dan delta after berdasarkan laporan aktual.
-- [ ] Lengkapi pengujian interaksi, keyboard, serta crawlability secara manual.
+- [x] Tiga audit before dan tiga audit after untuk mobile.
+- [x] Tiga audit before dan tiga audit after untuk desktop.
+- [x] Skor, metrik, median, dan delta dihitung dari hasil Lighthouse.
+- [x] Enam laporan lengkap after dan enam screenshot JPG after disimpan.
+- [ ] Verifikasi commit/source yang digunakan untuk deployment after.
+- [ ] Uji alur pengguna, keyboard, serta crawlability secara manual.
