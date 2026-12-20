@@ -23,7 +23,7 @@ Aplikasi katalog produk berbasis React dan Fake Store API. Pengunjung dapat meli
 
 ## Menjalankan aplikasi
 
-Dari folder `deployment-frontend`, jalankan:
+Dari folder `web-performance`, jalankan:
 
 ```bash
 npm install
@@ -44,13 +44,12 @@ Gunakan konfigurasi berikut pada pengaturan build Netlify:
 
 | Pengaturan | Nilai |
 | --- | --- |
-| App name | `fian-dibimbing-day35.netlify.app` |
+| App name | [https://assignment-day40.netlify.app/](https://assignment-day40.netlify.app/) |
+| Git repo | [https://github.com/fianzala/assignment_day40.git](https://github.com/fianzala/assignment_day40.git) |
 | Branch to publish | `main` |
-| Base directory | `deployment-frontend` |
+| Base directory | `web-performance` |
 | Build command | `npm run build` |
 | Publish directory | `dist` |
-
-Catatan: konfigurasi di atas mengasumsikan file proyek berada di direktori root repository. Saat ini `package.json` dan aplikasi berada di `deployment-frontend`, jadi sesuaikan base directory ke `deployment-frontend` jika deployment dijalankan langsung dari struktur repository ini.
 
 ## Halaman dan akses
 
@@ -92,4 +91,4 @@ Operasi tambah, ubah, dan hapus pada Fake Store API bersifat simulasi dan tidak 
 
 ## Repository
 
-[GitHub: fianzala/assignment_day35](https://github.com/fianzala/assignment_day35.git)
+[GitHub: fianzala/assignment_day40](https://github.com/fianzala/assignment_day40.git)
